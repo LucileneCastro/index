@@ -1,0 +1,1485 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+  <meta name="theme-color" content="#f5eccd">
+  <title>ACE Campo - PNCD Pastos Bons (v24)</title>
+  <style>
+    :root {
+      --bg-page: #faf7ee;
+      --bg-card: #fdfaf0;
+      --bg-pill: #efe0ad;
+      --border-gold: #d8c27a;
+      --border-strong: #bfa14a;
+      --text-dark: #3b2f10;
+      --text-muted: #6e5d34;
+      --green-main: #1f5c43;
+      --green-light: #e4f3ec;
+      --blue-light: #e7f0f8;
+      --danger: #9e2a2b;
+      --danger-bg: #fbeaea;
+    }
+
+    * {
+      box-sizing: border-box;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      padding: 0 0 86px 0;
+      background: var(--bg-page);
+      color: var(--text-dark);
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+      font-size: 15px;
+    }
+
+    .app-container {
+      max-width: 560px;
+      margin: 0 auto;
+      padding: 12px;
+    }
+
+    /* Cabeçalho Superior */
+    .top-header {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 12px 14px;
+      margin-bottom: 10px;
+    }
+
+    .header-row-1 {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+      flex-wrap: wrap;
+    }
+
+    .brand-box {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+    }
+
+    .brand-icon {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      background: var(--bg-pill);
+      border: 1px solid var(--border-gold);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 1.15rem;
+      font-weight: 700;
+    }
+
+    .brand-title {
+      font-weight: 800;
+      font-size: 1rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+
+    .badge-local {
+      font-size: 0.68rem;
+      font-weight: 700;
+      padding: 2px 7px;
+      border-radius: 999px;
+      background: #fff;
+      border: 1px solid var(--border-gold);
+    }
+
+    .brand-sub {
+      font-size: 0.78rem;
+      color: var(--text-muted);
+    }
+
+    .status-pills {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      flex-wrap: wrap;
+    }
+
+    .pill-status {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #b8d8c8;
+      background: var(--green-light);
+      color: var(--green-main);
+    }
+
+    .pill-status.offline {
+      background: #fff3cd;
+      border-color: #e6c76b;
+      color: #7a5800;
+    }
+
+    .pill-nuvem {
+      font-size: 0.75rem;
+      font-weight: 700;
+      padding: 5px 10px;
+      border-radius: 999px;
+      border: 1px solid #bfd4e8;
+      background: var(--blue-light);
+      color: #214e78;
+    }
+
+    .btn-ciclo-top {
+      font-size: 0.78rem;
+      font-weight: 700;
+      padding: 6px 11px;
+      border-radius: 999px;
+      border: 1px solid var(--border-strong);
+      background: var(--bg-pill);
+      color: var(--text-dark);
+      cursor: pointer;
+    }
+
+    .header-row-2 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 10px;
+      padding-top: 8px;
+      border-top: 1px solid #ece0b8;
+      font-size: 0.8rem;
+      font-weight: 700;
+    }
+
+    .chip-ciclo {
+      background: #fff;
+      border: 1px solid var(--border-gold);
+      padding: 3px 10px;
+      border-radius: 999px;
+      font-size: 0.76rem;
+    }
+
+    .header-row-3 {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #ece0b8;
+      gap: 8px;
+    }
+
+    .ace-inline {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      font-size: 0.84rem;
+      font-weight: 700;
+    }
+
+    .tag-ace {
+      background: var(--bg-pill);
+      border: 1px solid var(--border-gold);
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-size: 0.72rem;
+    }
+
+    .tag-padrao {
+      background: #fff;
+      border: 1px solid var(--border-gold);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 600;
+    }
+
+    /* Cards Gerais */
+    .card {
+      background: var(--bg-card);
+      border: 1.5px solid var(--border-gold);
+      border-radius: 16px;
+      padding: 14px 16px;
+      margin-bottom: 12px;
+    }
+
+    .card-flex {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 10px;
+      flex-wrap: wrap;
+    }
+
+    .label-caps {
+      font-size: 0.72rem;
+      font-weight: 800;
+      letter-spacing: 0.04em;
+      color: var(--text-muted);
+      text-transform: uppercase;
+    }
+
+    .title-md {
+      font-size: 1.02rem;
+      font-weight: 800;
+      margin: 3px 0;
+    }
+
+    .desc-sm {
+      font-size: 0.8rem;
+      color: var(--text-muted);
+      line-height: 1.35;
+    }
+
+    /* Botões */
+    .btn-green {
+      background: var(--green-main);
+      color: #fff;
+      border: none;
+      border-radius: 999px;
+      padding: 9px 15px;
+      font-weight: 700;
+      font-size: 0.84rem;
+      cursor: pointer;
+    }
+
+    .btn-gold {
+      background: var(--bg-pill);
+      color: var(--text-dark);
+      border: 1px solid var(--border-strong);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-weight: 700;
+      font-size: 0.83rem;
+      cursor: pointer;
+    }
+
+    .btn-light {
+      background: #fffdf7;
+      color: var(--text-dark);
+      border: 1px solid var(--border-gold);
+      border-radius: 999px;
+      padding: 7px 13px;
+      font-weight: 700;
+      font-size: 0.82rem;
+      cursor: pointer;
+    }
+
+    .btn-danger {
+      background: var(--danger-bg);
+      color: var(--danger);
+      border: 1px solid #e4b4b4;
+      border-radius: 999px;
+      padding: 7px 12px;
+      font-weight: 700;
+      font-size: 0.8rem;
+      cursor: pointer;
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    /* Breadcrumb e Microárea */
+    .breadcrumb-bar {
+      display: flex;
+      align-items: center;
+      flex-wrap: wrap;
+      gap: 7px;
+      margin-top: 12px;
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--text-muted);
+    }
+
+    .pill-select {
+      background: var(--bg-pill);
+      border: 1px solid var(--border-strong);
+      color: var(--text-dark);
+      font-weight: 800;
+      font-size: 0.84rem;
+      padding: 6px 12px;
+      border-radius: 999px;
+      cursor: pointer;
+      max-width: 100%;
+    }
+
+    /* Listas de Quarteirões e Imóveis */
+    .section-subtitle {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin: 12px 0 8px;
+      font-weight: 800;
+      font-size: 0.9rem;
+    }
+
+    .item-card {
+      background: #fffdf7;
+      border: 1px solid #e2d19b;
+      border-radius: 12px;
+      padding: 10px 12px;
+      margin-bottom: 8px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .item-card.selected {
+      background: #f5e8be;
+      border-color: var(--border-strong);
+    }
+
+    .item-main {
+      flex: 1;
+      cursor: pointer;
+    }
+
+    .item-title {
+      font-weight: 700;
+      font-size: 0.92rem;
+    }
+
+    .item-meta {
+      font-size: 0.77rem;
+      color: var(--text-muted);
+      margin-top: 2px;
+    }
+
+    /* Formulários */
+    .form-grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 10px;
+    }
+
+    .form-group {
+      margin-bottom: 10px;
+    }
+
+    .form-group label {
+      display: block;
+      font-size: 0.8rem;
+      font-weight: 700;
+      margin-bottom: 4px;
+      color: var(--text-dark);
+    }
+
+    .form-group input,
+    .form-group select,
+    .form-group textarea {
+      width: 100%;
+      padding: 9px 11px;
+      border: 1px solid var(--border-strong);
+      border-radius: 10px;
+      background: #fff;
+      font-size: 0.92rem;
+      color: var(--text-dark);
+      font-family: inherit;
+    }
+
+    /* Resumo KPI */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+      margin: 10px 0;
+    }
+
+    .kpi-box {
+      background: #fffdf7;
+      border: 1px solid #e2d19b;
+      border-radius: 12px;
+      padding: 10px 8px;
+      text-align: center;
+    }
+
+    .kpi-num {
+      font-size: 1.25rem;
+      font-weight: 800;
+      color: var(--green-main);
+    }
+
+    .kpi-label {
+      font-size: 0.73rem;
+      color: var(--text-muted);
+      font-weight: 600;
+    }
+
+    /* Navegação Inferior */
+    .bottom-nav {
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: var(--bg-card);
+      border-top: 1.5px solid var(--border-gold);
+      display: flex;
+      justify-content: center;
+      padding: 6px 10px;
+      z-index: 900;
+    }
+
+    .bottom-nav-inner {
+      width: 100%;
+      max-width: 560px;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 8px;
+    }
+
+    .nav-btn {
+      background: transparent;
+      border: 1px solid transparent;
+      border-radius: 12px;
+      padding: 7px 6px;
+      text-align: center;
+      cursor: pointer;
+      color: var(--text-muted);
+    }
+
+    .nav-btn.active {
+      background: var(--bg-pill);
+      border-color: var(--border-strong);
+      color: var(--text-dark);
+    }
+
+    .nav-btn strong {
+      display: block;
+      font-size: 0.85rem;
+    }
+
+    .nav-btn span {
+      display: block;
+      font-size: 0.7rem;
+    }
+
+    /* Abas */
+    .tab-pane {
+      display: none;
+    }
+
+    .tab-pane.active {
+      display: block;
+    }
+
+    /* Modais */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(35, 27, 10, 0.5);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 14px;
+      z-index: 1000;
+    }
+
+    .modal-overlay.open {
+      display: flex;
+    }
+
+    .modal-box {
+      background: var(--bg-card);
+      border: 2px solid var(--border-gold);
+      border-radius: 16px;
+      width: 100%;
+      max-width: 450px;
+      max-height: 88vh;
+      overflow-y: auto;
+      padding: 16px;
+    }
+
+    .modal-header {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      margin-bottom: 12px;
+    }
+
+    .modal-header h3 {
+      margin: 0;
+      font-size: 1.02rem;
+    }
+
+    .btn-close {
+      background: transparent;
+      border: none;
+      font-size: 1.15rem;
+      cursor: pointer;
+      color: var(--text-muted);
+      font-weight: 700;
+    }
+
+    .divider {
+      border: none;
+      border-top: 1px solid #e5d5a3;
+      margin: 14px 0;
+    }
+
+    .badge-ok {
+      background: var(--green-light);
+      color: var(--green-main);
+      padding: 2px 8px;
+      border-radius: 999px;
+      font-size: 0.72rem;
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<div class="app-container">
+
+  <!-- CABEÇALHO -->
+  <header class="top-header">
+    <div class="header-row-1">
+      <div class="brand-box">
+        <div class="brand-icon">⊞</div>
+        <div>
+          <div class="brand-title">
+            ACE Campo
+            <span class="badge-local">LOCAL • v24</span>
+          </div>
+          <div class="brand-sub">Pastos Bons - MA • Agente de Endemias</div>
+        </div>
+      </div>
+      <div class="status-pills">
+        <span id="status-rede" class="pill-status">● Online</span>
+        <span class="pill-nuvem">☁ Nuvem</span>
+        <button type="button" class="btn-ciclo-top" onclick="abrirModalCiclo()">✎ ACE/Ciclo</button>
+      </div>
+    </div>
+
+    <div class="header-row-2">
+      <span id="header-localidade">PASTOS BONS • 001 - Centro</span>
+      <span id="header-ciclo-chip" class="chip-ciclo">Ciclo 6 • Sem. 48</span>
+    </div>
+
+    <div class="header-row-3">
+      <div class="ace-inline">
+        <span class="tag-ace">ACE</span>
+        <span id="header-ace-nome">Lena (ACE)</span>
+        <span class="tag-padrao">Padrão</span>
+      </div>
+      <button type="button" class="btn-light" onclick="abrirModalAgente()">Alterar ACE</button>
+    </div>
+  </header>
+
+  <!-- ABA 1: TERRITÓRIO -->
+  <main id="tab-territorio" class="tab-pane active">
+
+    <!-- Identificação do Agente -->
+    <section class="card card-flex">
+      <div style="flex:1; min-width: 200px;">
+        <div class="label-caps">IDENTIFICAÇÃO DO AGENTE</div>
+        <div class="title-md">Agente atual: <span id="card-ace-nome">Lena (ACE)</span></div>
+        <div class="desc-sm">Se este aparelho for de outro colega, toque em <strong>Alterar Nome</strong> antes de salvar visitas.</div>
+      </div>
+      <button type="button" class="btn-green" onclick="abrirModalAgente()">Alterar Nome</button>
+    </section>
+
+    <!-- Controle de Território e Microáreas -->
+    <section class="card">
+      <div class="title-md">Território: Microárea → Quarteirão → Imóvel</div>
+      <div class="desc-sm" id="subtexto-ciclo">Ciclo 6 (Nov-Dez)/2026 • Semana 48</div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-gold" onclick="carregarExemploPastosBons()">Exemplo Pastos Bons</button>
+        <button type="button" class="btn-light" onclick="abrirModalMicroarea('nova')">+ Nova Microárea</button>
+        <button type="button" class="btn-light" onclick="limparTudo()">Limpar Tudo</button>
+      </div>
+
+      <div class="breadcrumb-bar">
+        <span>Microáreas</span>
+        <span>›</span>
+        <select id="select-microarea-rapida" class="pill-select" onchange="selecionarMicroarea(this.value)"></select>
+      </div>
+    </section>
+
+    <!-- Card Microárea Selecionada com Editar/Renomear e Lista -->
+    <section class="card">
+      <div class="card-flex">
+        <div>
+          <div class="label-caps">MICROÁREA SELECIONADA</div>
+          <div class="title-md" id="titulo-microarea-atual">Microárea 01 - Centro</div>
+        </div>
+        <div style="display:flex; gap:6px; flex-wrap:wrap;">
+          <button type="button" class="btn-light" onclick="abrirModalMicroarea('editar')">✏️ Editar</button>
+          <button type="button" class="btn-light" onclick="abrirModalMicroarea('lista')">← Microáreas</button>
+        </div>
+      </div>
+
+      <hr class="divider">
+
+      <!-- Quarteirões da Microárea Selecionada -->
+      <div class="section-subtitle">
+        <span>Quarteirões desta Microárea</span>
+        <button type="button" class="btn-gold" onclick="abrirModalQuarteirao()">+ Quarteirão</button>
+      </div>
+      <div id="lista-quarteiroes"></div>
+
+      <!-- Imóveis do Quarteirão Selecionado -->
+      <div id="bloco-imoveis" style="display:none;">
+        <hr class="divider">
+        <div class="section-subtitle">
+          <span id="titulo-quarteirao-imoveis">Imóveis do Quarteirão</span>
+          <button type="button" class="btn-green" onclick="abrirModalImovel()">+ Imóvel</button>
+        </div>
+        <div id="lista-imoveis"></div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- ABA 2: VISITA & BTI -->
+  <main id="tab-visita" class="tab-pane">
+    <section class="card">
+      <div class="label-caps">FICHA DE CAMPO • PNCD</div>
+      <div class="title-md">Registrar Visita & Larvicida (BTI / Espinosade)</div>
+      <div class="desc-sm" id="visita-contexto-atual">Microárea 01 - Centro</div>
+
+      <form id="form-visita" onsubmit="salvarVisita(event)" style="margin-top:12px;">
+        <div class="form-group">
+          <label for="visita-imovel-select">Imóvel</label>
+          <select id="visita-imovel-select" required></select>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="visita-situacao">Situação da Visita</label>
+            <select id="visita-situacao">
+              <option value="Trabalhado">Trabalhado (Normal)</option>
+              <option value="Fechado">Fechado</option>
+              <option value="Recusado">Recusado</option>
+              <option value="Desabitado">Desabitado</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="visita-depositos">Depósitos Eliminados</label>
+            <input type="number" id="visita-depositos" min="0" value="0">
+          </div>
+        </div>
+
+        <div class="form-grid">
+          <div class="form-group">
+            <label for="visita-larvicida">Larvicida Aplicado</label>
+            <select id="visita-larvicida">
+              <option value="Nenhum">Nenhum</option>
+              <option value="BTI">BTI</option>
+              <option value="Espinosade">Espinosade</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label for="visita-qtd-larvicida">Qtd. (g ou pastilhas)</label>
+            <input type="number" id="visita-qtd-larvicida" min="0" step="0.1" value="0">
+          </div>
+        </div>
+
+        <div class="form-group">
+          <label for="visita-obs">Observações de Campo</label>
+          <input type="text" id="visita-obs" placeholder="Ex: Caixa d'água vedada, quintal limpo">
+        </div>
+
+        <button type="submit" class="btn-green" style="width:100%;">Salvar Ficha de Visita</button>
+      </form>
+    </section>
+
+    <section class="card">
+      <div class="section-subtitle" style="margin-top:0;">
+        <span>Histórico de Visitas Registradas</span>
+      </div>
+      <div id="lista-historico-visitas"></div>
+    </section>
+  </main>
+
+  <!-- ABA 3: RESUMO -->
+  <main id="tab-resumo" class="tab-pane">
+    <section class="card">
+      <div class="label-caps">PRODUÇÃO CONSOLIDADA</div>
+      <div class="title-md">Resumo do Ciclo e Exportação CSV</div>
+      <div class="desc-sm" id="resumo-info-agente">Agente: Lena (ACE) • Ciclo 6 • Semana 48</div>
+
+      <div class="kpi-grid">
+        <div class="kpi-box">
+          <div class="kpi-num" id="kpi-visitas">0</div>
+          <div class="kpi-label">Visitas</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num" id="kpi-depositos">0</div>
+          <div class="kpi-label">Dep. Eliminados</div>
+        </div>
+        <div class="kpi-box">
+          <div class="kpi-num" id="kpi-tratados">0</div>
+          <div class="kpi-label">Com Larvicida</div>
+        </div>
+      </div>
+
+      <div class="btn-row">
+        <button type="button" class="btn-green" onclick="exportarCSV()">⬇ Exportar Produção (CSV)</button>
+      </div>
+    </section>
+  </main>
+
+</div>
+
+<!-- NAVEGAÇÃO INFERIOR -->
+<nav class="bottom-nav">
+  <div class="bottom-nav-inner">
+    <button type="button" class="nav-btn active" id="nav-territorio" onclick="trocarAba('territorio')">
+      <strong>Território</strong>
+      <span>Áreas & Imóveis</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-visita" onclick="trocarAba('visita')">
+      <strong>Visita & BTI</strong>
+      <span>Ficha & Histórico</span>
+    </button>
+    <button type="button" class="nav-btn" id="nav-resumo" onclick="trocarAba('resumo')">
+      <strong>Resumo</strong>
+      <span>Produção & CSV</span>
+    </button>
+  </div>
+</nav>
+
+<!-- MODAL: GERENCIAR / CADASTRAR / RENOMEAR MICROÁREA -->
+<div id="modal-microarea" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3 id="modal-ma-titulo">Gerenciar Microárea</h3>
+      <button type="button" class="btn-close" onclick="fecharModal('modal-microarea')">✕</button>
+    </div>
+
+    <form onsubmit="salvarMicroarea(event)">
+      <input type="hidden" id="ma-edit-id" value="">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="ma-codigo">Número / Código</label>
+          <input type="text" id="ma-codigo" placeholder="Ex: 01" required>
+        </div>
+        <div class="form-group">
+          <label for="ma-nome">Bairro / Localidade</label>
+          <input type="text" id="ma-nome" placeholder="Ex: Centro" required>
+        </div>
+      </div>
+      <div style="display:flex; gap:8px; flex-wrap:wrap;">
+        <button type="submit" class="btn-green">Salvar Microárea</button>
+        <button type="button" class="btn-light" onclick="prepararNovaMicroarea()">+ Limpar p/ Nova</button>
+      </div>
+    </form>
+
+    <hr class="divider">
+
+    <div class="section-subtitle" style="margin-top:0;">
+      <span>Microáreas Cadastradas</span>
+    </div>
+    <div id="lista-modal-microareas"></div>
+  </div>
+</div>
+
+<!-- MODAL: NOVO QUARTEIRÃO -->
+<div id="modal-quarteirao" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Cadastrar Quarteirão</h3>
+      <button type="button" class="btn-close" onclick="fecharModal('modal-quarteirao')">✕</button>
+    </div>
+    <form onsubmit="salvarQuarteirao(event)">
+      <div class="form-group">
+        <label for="qt-numero">Número / Identificação do Quarteirão</label>
+        <input type="text" id="qt-numero" placeholder="Ex: Q-01" required>
+      </div>
+      <div class="form-group">
+        <label for="qt-referencia">Referência / Logradouro</label>
+        <input type="text" id="qt-referencia" placeholder="Ex: Praça da Matriz">
+      </div>
+      <button type="submit" class="btn-green">Salvar Quarteirão</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: NOVO IMÓVEL -->
+<div id="modal-imovel" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Cadastrar Imóvel</h3>
+      <button type="button" class="btn-close" onclick="fecharModal('modal-imovel')">✕</button>
+    </div>
+    <form onsubmit="salvarImovel(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="im-numero">Nº do Imóvel</label>
+          <input type="text" id="im-numero" placeholder="Ex: 105" required>
+        </div>
+        <div class="form-group">
+          <label for="im-tipo">Tipo</label>
+          <select id="im-tipo">
+            <option value="R">R - Residência</option>
+            <option value="C">C - Comércio</option>
+            <option value="TB">TB - Terreno Baldio</option>
+            <option value="PE">PE - Ponto Estratégico</option>
+            <option value="O">O - Outros</option>
+          </select>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="im-endereco">Rua / Morador</label>
+        <input type="text" id="im-endereco" placeholder="Ex: Rua Principal - Dona Maria" required>
+      </div>
+      <button type="submit" class="btn-green">Salvar Imóvel</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: ALTERAR AGENTE (ACE) -->
+<div id="modal-agente" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Identificação do Agente (ACE)</h3>
+      <button type="button" class="btn-close" onclick="fecharModal('modal-agente')">✕</button>
+    </div>
+    <form onsubmit="salvarAgente(event)">
+      <div class="form-group">
+        <label for="input-agente-nome">Nome do Agente</label>
+        <input type="text" id="input-agente-nome" required>
+      </div>
+      <button type="submit" class="btn-green">Confirmar Agente</button>
+    </form>
+  </div>
+</div>
+
+<!-- MODAL: CICLO E SEMANA -->
+<div id="modal-ciclo" class="modal-overlay">
+  <div class="modal-box">
+    <div class="modal-header">
+      <h3>Configurar Ciclo e Semana</h3>
+      <button type="button" class="btn-close" onclick="fecharModal('modal-ciclo')">✕</button>
+    </div>
+    <form onsubmit="salvarCiclo(event)">
+      <div class="form-grid">
+        <div class="form-group">
+          <label for="input-ciclo-num">Ciclo Bimestral</label>
+          <select id="input-ciclo-num">
+            <option value="1">Ciclo 1 (Jan-Fev)</option>
+            <option value="2">Ciclo 2 (Mar-Abr)</option>
+            <option value="3">Ciclo 3 (Mai-Jun)</option>
+            <option value="4">Ciclo 4 (Jul-Ago)</option>
+            <option value="5">Ciclo 5 (Set-Out)</option>
+            <option value="6">Ciclo 6 (Nov-Dez)</option>
+          </select>
+        </div>
+        <div class="form-group">
+          <label for="input-semana-num">Semana Epidemiológica</label>
+          <input type="number" id="input-semana-num" min="1" max="53" required>
+        </div>
+      </div>
+      <div class="form-group">
+        <label for="input-ano-num">Ano</label>
+        <input type="number" id="input-ano-num" min="2024" max="2035" required>
+      </div>
+      <button type="submit" class="btn-green">Salvar Ciclo</button>
+    </form>
+  </div>
+</div>
+
+<script>
+  const STORAGE_KEY = 'ace_campo_pncd_pastos_bons_v24';
+
+  const NOMES_CICLOS = {
+    '1': 'Jan-Fev',
+    '2': 'Mar-Abr',
+    '3': 'Mai-Jun',
+    '4': 'Jul-Ago',
+    '5': 'Set-Out',
+    '6': 'Nov-Dez'
+  };
+
+  let estado = {
+    agente: 'Lena (ACE)',
+    ciclo: '6',
+    semana: '48',
+    ano: '2026',
+    microareaAtualId: 'ma_1',
+    quarteiraoAtualId: 'qt_1',
+    microareas: [
+      {
+        id: 'ma_1',
+        codigo: '01',
+        nome: 'Centro',
+        quarteiroes: [
+          {
+            id: 'qt_1',
+            numero: 'Q-01',
+            referencia: 'Praça da Matriz',
+            imoveis: [
+              { id: 'im_1', numero: '101', tipo: 'R', endereco: 'Rua da Matriz' }
+            ]
+          }
+        ]
+      }
+    ],
+    visitas: []
+  };
+
+  function carregarEstado() {
+    try {
+      const salvo = localStorage.getItem(STORAGE_KEY);
+      if (salvo) {
+        estado = JSON.parse(salvo);
+      }
+    } catch (e) {
+      console.error('Erro ao ler dados locais:', e);
+    }
+    garantirSelecaoValida();
+  }
+
+  function salvarEstado() {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(estado));
+  }
+
+  function garantirSelecaoValida() {
+    if (!estado.microareas || estado.microareas.length === 0) {
+      estado.microareas = [{
+        id: 'ma_' + Date.now(),
+        codigo: '01',
+        nome: 'Centro',
+        quarteiroes: []
+      }];
+    }
+    if (!estado.microareas.some(m => m.id === estado.microareaAtualId)) {
+      estado.microareaAtualId = estado.microareas[0].id;
+    }
+    const maAtual = getMicroareaAtual();
+    if (maAtual.quarteiroes && maAtual.quarteiroes.length > 0) {
+      if (!maAtual.quarteiroes.some(q => q.id === estado.quarteiraoAtualId)) {
+        estado.quarteiraoAtualId = maAtual.quarteiroes[0].id;
+      }
+    } else {
+      estado.quarteiraoAtualId = null;
+    }
+  }
+
+  function getMicroareaAtual() {
+    return estado.microareas.find(m => m.id === estado.microareaAtualId) || estado.microareas[0];
+  }
+
+  function getQuarteiraoAtual() {
+    const ma = getMicroareaAtual();
+    if (!ma || !ma.quarteiroes) return null;
+    return ma.quarteiroes.find(q => q.id === estado.quarteiraoAtualId) || null;
+  }
+
+  function formatarMicroarea(ma) {
+    return 'Microarea ' + ma.codigo + ' - ' + ma.nome;
+  }
+
+  /* ================= RENDERIZAÇÃO GERAL ================= */
+  function renderizarTudo() {
+    garantirSelecaoValida();
+    const ma = getMicroareaAtual();
+    const qt = getQuarteiraoAtual();
+
+    document.getElementById('header-ace-nome').textContent = estado.agente;
+    document.getElementById('card-ace-nome').textContent = estado.agente;
+    document.getElementById('header-localidade').textContent = 'PASTOS BONS • ' + ma.codigo.padStart(3, '0') + ' - ' + ma.nome;
+    document.getElementById('header-ciclo-chip').textContent = 'Ciclo ' + estado.ciclo + ' • Sem. ' + estado.semana;
+    document.getElementById('subtexto-ciclo').textContent = 'Ciclo ' + estado.ciclo + ' (' + (NOMES_CICLOS[estado.ciclo] || '') + ')/' + estado.ano + ' • Semana ' + estado.semana;
+
+    const selectMa = document.getElementById('select-microarea-rapida');
+    selectMa.innerHTML = estado.microareas.map(function(item) {
+      return '<option value="' + item.id + '"' + (item.id === ma.id ? ' selected' : '') + '>' + formatarMicroarea(item) + '</option>';
+    }).join('');
+
+    document.getElementById('titulo-microarea-atual').textContent = formatarMicroarea(ma);
+
+    const listaQtEl = document.getElementById('lista-quarteiroes');
+    if (!ma.quarteiroes || ma.quarteiroes.length === 0) {
+      listaQtEl.innerHTML = '<div class="desc-sm">Nenhum quarteirão cadastrado nesta microárea. Toque em <strong>+ Quarteirão</strong>.</div>';
+    } else {
+      listaQtEl.innerHTML = ma.quarteiroes.map(function(q) {
+        return '<div class="item-card ' + (q.id === estado.quarteiraoAtualId ? 'selected' : '') + '">' +
+          '<div class="item-main" onclick="selecionarQuarteirao('' + q.id + '')">' +
+            '<div class="item-title">Quarteirão ' + q.numero + (q.referencia ? ' • ' + q.referencia : '') + '</div>' +
+            '<div class="item-meta">' + (q.imoveis || []).length + ' imóvel(is) cadastrado(s)</div>' +
+          '</div>' +
+          '<button type="button" class="btn-danger" onclick="excluirQuarteirao('' + q.id + '')">🗑️</button>' +
+        '</div>';
+      }).join('');
+    }
+
+    const blocoImoveis = document.getElementById('bloco-imoveis');
+    const listaImEl = document.getElementById('lista-imoveis');
+    if (qt) {
+      blocoImoveis.style.display = 'block';
+      document.getElementById('titulo-quarteirao-imoveis').textContent = 'Imóveis • Quarteirão ' + qt.numero;
+      if (!qt.imoveis || qt.imoveis.length === 0) {
+        listaImEl.innerHTML = '<div class="desc-sm">Nenhum imóvel neste quarteirão. Toque em <strong>+ Imóvel</strong>.</div>';
+      } else {
+        listaImEl.innerHTML = qt.imoveis.map(function(im) {
+          return '<div class="item-card">' +
+            '<div class="item-main" onclick="irParaVisitaImovel('' + im.id + '')">' +
+              '<div class="item-title">Nº ' + im.numero + ' (' + im.tipo + ') — ' + im.endereco + '</div>' +
+              '<div class="item-meta">Toque para registrar visita</div>' +
+            '</div>' +
+            '<button type="button" class="btn-danger" onclick="excluirImovel('' + im.id + '')">🗑️</button>' +
+          '</div>';
+        }).join('');
+      }
+    } else {
+      blocoImoveis.style.display = 'none';
+    }
+
+    renderizarAbaVisita();
+    renderizarAbaResumo();
+  }
+
+  /* ================= CRUD MICROÁREAS ================= */
+  function selecionarMicroarea(id) {
+    estado.microareaAtualId = id;
+    garantirSelecaoValida();
+    salvarEstado();
+    renderizarTudo();
+  }
+
+  function abrirModalMicroarea(modo) {
+    const titulo = document.getElementById('modal-ma-titulo');
+    const editId = document.getElementById('ma-edit-id');
+    const cod = document.getElementById('ma-codigo');
+    const nome = document.getElementById('ma-nome');
+
+    if (modo === 'editar') {
+      const atual = getMicroareaAtual();
+      titulo.textContent = 'Editar / Renomear Microárea';
+      editId.value = atual.id;
+      cod.value = atual.codigo;
+      nome.value = atual.nome;
+    } else if (modo === 'nova') {
+      titulo.textContent = 'Cadastrar Nova Microárea';
+      editId.value = '';
+      cod.value = String(estado.microareas.length + 1).padStart(2, '0');
+      nome.value = '';
+    } else {
+      titulo.textContent = 'Microáreas Cadastradas';
+      editId.value = '';
+      cod.value = String(estado.microareas.length + 1).padStart(2, '0');
+      nome.value = '';
+    }
+
+    renderizarListaModalMicroareas();
+    abrirModal('modal-microarea');
+    if (modo !== 'lista') nome.focus();
+  }
+
+  function prepararNovaMicroarea() {
+    document.getElementById('modal-ma-titulo').textContent = 'Cadastrar Nova Microárea';
+    document.getElementById('ma-edit-id').value = '';
+    document.getElementById('ma-codigo').value = String(estado.microareas.length + 1).padStart(2, '0');
+    document.getElementById('ma-nome').value = '';
+    document.getElementById('ma-nome').focus();
+  }
+
+  function editarMicroareaItem(id) {
+    const alvo = estado.microareas.find(function(m) { return m.id === id; });
+    if (!alvo) return;
+    document.getElementById('modal-ma-titulo').textContent = 'Editar / Renomear Microárea';
+    document.getElementById('ma-edit-id').value = alvo.id;
+    document.getElementById('ma-codigo').value = alvo.codigo;
+    document.getElementById('ma-nome').value = alvo.nome;
+    document.getElementById('ma-nome').focus();
+  }
+
+  function salvarMicroarea(event) {
+    event.preventDefault();
+    const idEdit = document.getElementById('ma-edit-id').value.trim();
+    const codigo = document.getElementById('ma-codigo').value.trim();
+    const nome = document.getElementById('ma-nome').value.trim();
+    if (!codigo || !nome) return;
+
+    if (idEdit) {
+      const idx = estado.microareas.findIndex(function(m) { return m.id === idEdit; });
+      if (idx !== -1) {
+        estado.microareas[idx].codigo = codigo;
+        estado.microareas[idx].nome = nome;
+      }
+    } else {
+      const novoId = 'ma_' + Date.now();
+      estado.microareas.push({
+        id: novoId,
+        codigo: codigo,
+        nome: nome,
+        quarteiroes: []
+      });
+      estado.microareaAtualId = novoId;
+    }
+
+    salvarEstado();
+    renderizarTudo();
+    fecharModal('modal-microarea');
+  }
+
+  function excluirMicroarea(id) {
+    if (estado.microareas.length <= 1) {
+      alert('Mantenha pelo menos uma microárea cadastrada.');
+      return;
+    }
+    const alvo = estado.microareas.find(function(m) { return m.id === id; });
+    if (!confirm('Excluir "' + formatarMicroarea(alvo) + '" e seus quarteirões?')) return;
+
+    estado.microareas = estado.microareas.filter(function(m) { return m.id !== id; });
+    garantirSelecaoValida();
+    salvarEstado();
+    renderizarTudo();
+    renderizarListaModalMicroareas();
+  }
+
+  function renderizarListaModalMicroareas() {
+    const cont = document.getElementById('lista-modal-microareas');
+    cont.innerHTML = estado.microareas.map(function(m) {
+      return '<div class="item-card ' + (m.id === estado.microareaAtualId ? 'selected' : '') + '">' +
+        '<div class="item-main" onclick="selecionarMicroarea('' + m.id + ''); fecharModal('modal-microarea');">' +
+          '<div class="item-title">' + formatarMicroarea(m) + '</div>' +
+          '<div class="item-meta">' + (m.quarteiroes || []).length + ' quarteirão(ões)</div>' +
+        '</div>' +
+        '<div style="display:flex; gap:5px;">' +
+          '<button type="button" class="btn-light" onclick="editarMicroareaItem('' + m.id + '')">✏️ Renomear</button>' +
+          '<button type="button" class="btn-danger" onclick="excluirMicroarea('' + m.id + '')">🗑️</button>' +
+        '</div>' +
+      '</div>';
+    }).join('');
+  }
+
+  /* ================= QUARTEIRÕES & IMÓVEIS ================= */
+  function selecionarQuarteirao(id) {
+    estado.quarteiraoAtualId = id;
+    salvarEstado();
+    renderizarTudo();
+  }
+
+  function abrirModalQuarteirao() {
+    const ma = getMicroareaAtual();
+    document.getElementById('qt-numero').value = 'Q-' + String((ma.quarteiroes || []).length + 1).padStart(2, '0');
+    document.getElementById('qt-referencia').value = '';
+    abrirModal('modal-quarteirao');
+  }
+
+  function salvarQuarteirao(event) {
+    event.preventDefault();
+    const ma = getMicroareaAtual();
+    const numero = document.getElementById('qt-numero').value.trim();
+    const referencia = document.getElementById('qt-referencia').value.trim();
+    if (!numero) return;
+
+    const novoQt = {
+      id: 'qt_' + Date.now(),
+      numero: numero,
+      referencia: referencia,
+      imoveis: []
+    };
+    ma.quarteiroes.push(novoQt);
+    estado.quarteiraoAtualId = novoQt.id;
+    salvarEstado();
+    renderizarTudo();
+    fecharModal('modal-quarteirao');
+  }
+
+  function excluirQuarteirao(id) {
+    const ma = getMicroareaAtual();
+    if (!confirm('Excluir este quarteirão?')) return;
+    ma.quarteiroes = ma.quarteiroes.filter(function(q) { return q.id !== id; });
+    garantirSelecaoValida();
+    salvarEstado();
+    renderizarTudo();
+  }
+
+  function abrirModalImovel() {
+    if (!getQuarteiraoAtual()) {
+      alert('Selecione ou cadastre um quarteirão primeiro.');
+      return;
+    }
+    document.getElementById('im-numero').value = '';
+    document.getElementById('im-endereco').value = '';
+    abrirModal('modal-imovel');
+  }
+
+  function salvarImovel(event) {
+    event.preventDefault();
+    const qt = getQuarteiraoAtual();
+    if (!qt) return;
+    const numero = document.getElementById('im-numero').value.trim();
+    const tipo = document.getElementById('im-tipo').value;
+    const endereco = document.getElementById('im-endereco').value.trim();
+    if (!numero || !endereco) return;
+
+    qt.imoveis.push({
+      id: 'im_' + Date.now(),
+      numero: numero,
+      tipo: tipo,
+      endereco: endereco
+    });
+    salvarEstado();
+    renderizarTudo();
+    fecharModal('modal-imovel');
+  }
+
+  function excluirImovel(id) {
+    const qt = getQuarteiraoAtual();
+    if (!qt || !confirm('Excluir este imóvel?')) return;
+    qt.imoveis = qt.imoveis.filter(function(i) { return i.id !== id; });
+    salvarEstado();
+    renderizarTudo();
+  }
+
+  /* ================= EXEMPLO PASTOS BONS & LIMPAR ================= */
+  function carregarExemploPastosBons() {
+    estado.microareas = [
+      {
+        id: 'ma_pb_1',
+        codigo: '01',
+        nome: 'Centro',
+        quarteiroes: [
+          {
+            id: 'qt_pb_1',
+            numero: 'Q-01',
+            referencia: 'Praça da Matriz',
+            imoveis: [
+              { id: 'im_pb_1', numero: '10', tipo: 'R', endereco: 'Rua da Matriz' },
+              { id: 'im_pb_2', numero: '24', tipo: 'C', endereco: 'Av. Principal' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ma_pb_2',
+        codigo: '02',
+        nome: 'São José',
+        quarteiroes: [
+          {
+            id: 'qt_pb_2',
+            numero: 'Q-01',
+            referencia: 'Igreja São José',
+            imoveis: [
+              { id: 'im_pb_3', numero: '45', tipo: 'R', endereco: 'Rua São José' }
+            ]
+          }
+        ]
+      },
+      {
+        id: 'ma_pb_3',
+        codigo: '03',
+        nome: 'Cohab',
+        quarteiroes: []
+      }
+    ];
+    estado.microareaAtualId = 'ma_pb_1';
+    estado.quarteiraoAtualId = 'qt_pb_1';
+    salvarEstado();
+    renderizarTudo();
+  }
+
+  function limparTudo() {
+    if (!confirm('Deseja limpar microáreas, quarteirões e visitas salvas?')) return;
+    localStorage.removeItem(STORAGE_KEY);
+    estado.visitas = [];
+    estado.microareas = [{
+      id: 'ma_1',
+      codigo: '01',
+      nome: 'Centro',
+      quarteiroes: []
+    }];
+    estado.microareaAtualId = 'ma_1';
+    estado.quarteiraoAtualId = null;
+    salvarEstado();
+    renderizarTudo();
+  }
+
+  /* ================= VISITAS & RESUMO ================= */
+  function irParaVisitaImovel(imovelId) {
+    trocarAba('visita');
+    const sel = document.getElementById('visita-imovel-select');
+    if (sel) sel.value = imovelId;
+  }
+
+  function renderizarAbaVisita() {
+    const ma = getMicroareaAtual();
+    const qt = getQuarteiraoAtual();
+    document.getElementById('visita-contexto-atual').textContent =
+      formatarMicroarea(ma) + (qt ? ' • Quarteirão ' + qt.numero : '');
+
+    const sel = document.getElementById('visita-imovel-select');
+    const imoveis = (qt && qt.imoveis) ? qt.imoveis : [];
+    if (imoveis.length === 0) {
+      sel.innerHTML = '<option value="">Cadastre um imóvel na aba Território</option>';
+    } else {
+      sel.innerHTML = imoveis.map(function(im) {
+        return '<option value="' + im.id + '">Nº ' + im.numero + ' (' + im.tipo + ') - ' + im.endereco + '</option>';
+      }).join('');
+    }
+
+    const histEl = document.getElementById('lista-historico-visitas');
+    if (estado.visitas.length === 0) {
+      histEl.innerHTML = '<div class="desc-sm">Nenhuma visita registrada neste ciclo.</div>';
+    } else {
+      histEl.innerHTML = estado.visitas.slice().reverse().map(function(v) {
+        return '<div class="item-card">' +
+          '<div class="item-main">' +
+            '<div class="item-title">' + v.microarea + ' • ' + v.quarteirao + ' • Imóvel ' + v.imovel + '</div>' +
+            '<div class="item-meta">' +
+              '<span class="badge-ok">' + v.situacao + '</span>' +
+              ' • Depósitos: ' + v.depositos + ' • Larvicida: ' + v.larvicida + ' (' + v.qtdLarvicida + ')' +
+            '</div>' +
+          '</div>' +
+        '</div>';
+      }).join('');
+    }
+  }
+
+  function salvarVisita(event) {
+    event.preventDefault();
+    const ma = getMicroareaAtual();
+    const qt = getQuarteiraoAtual();
+    const imId = document.getElementById('visita-imovel-select').value;
+    if (!qt || !imId) {
+      alert('Cadastre e selecione um imóvel na aba Território antes de registrar a visita.');
+      return;
+    }
+    const im = qt.imoveis.find(function(i) { return i.id === imId; });
+
+    estado.visitas.push({
+      id: 'vis_' + Date.now(),
+      data: new Date().toLocaleDateString('pt-BR'),
+      agente: estado.agente,
+      ciclo: estado.ciclo,
+      semana: estado.semana,
+      microarea: formatarMicroarea(ma),
+      quarteirao: qt.numero,
+      imovel: im.numero + ' (' + im.tipo + ')',
+      situacao: document.getElementById('visita-situacao').value,
+      depositos: Number(document.getElementById('visita-depositos').value || 0),
+      larvicida: document.getElementById('visita-larvicida').value,
+      qtdLarvicida: Number(document.getElementById('visita-qtd-larvicida').value || 0),
+      obs: document.getElementById('visita-obs').value.trim()
+    });
+
+    document.getElementById('visita-depositos').value = 0;
+    document.getElementById('visita-qtd-larvicida').value = 0;
+    document.getElementById('visita-obs').value = '';
+
+    salvarEstado();
+    renderizarTudo();
+    alert('Visita salva com sucesso!');
+  }
+
+  function renderizarAbaResumo() {
+    document.getElementById('resumo-info-agente').textContent =
+      'Agente: ' + estado.agente + ' • Ciclo ' + estado.ciclo + ' • Semana ' + estado.semana;
+
+    const totalVisitas = estado.visitas.length;
+    const totalDepositos = estado.visitas.reduce(function(acc, v) { return acc + (v.depositos || 0); }, 0);
+    const totalTratados = estado.visitas.filter(function(v) { return v.larvicida && v.larvicida !== 'Nenhum'; }).length;
+
+    document.getElementById('kpi-visitas').textContent = totalVisitas;
+    document.getElementById('kpi-depositos').textContent = totalDepositos;
+    document.getElementById('kpi-tratados').textContent = totalTratados;
+  }
+
+  function exportarCSV() {
+    if (estado.visitas.length === 0) {
+      alert('Não há visitas registradas para exportar.');
+      return;
+    }
+    const cabecalho = ['Data', 'Agente', 'Ciclo', 'Semana', 'Microarea', 'Quarteirao', 'Imovel', 'Situacao', 'Depositos', 'Larvicida', 'Qtd', 'Obs'];
+    const linhas = estado.visitas.map(function(v) {
+      const campos = [v.data, v.agente, v.ciclo, v.semana, v.microarea, v.quarteirao, v.imovel, v.situacao, v.depositos, v.larvicida, v.qtdLarvicida, v.obs];
+      return campos.map(function(campo) {
+        return '"' + String(campo == null ? '' : campo).replace(/"/g, '""') + '"';
+      }).join(';');
+    });
+
+    const conteudoCsv = '\uFEFF' + [cabecalho.join(';')].concat(linhas).join('\n');
+    const blob = new Blob([conteudoCsv], { type: 'text/csv;charset=utf-8;' });
+    const url = URL.createObjectURL(blob);
+    const a = document.createElement('a');
+    a.href = url;
+    a.download = 'pncd_pastos_bons_ciclo' + estado.ciclo + '_sem' + estado.semana + '.csv';
+    document.body.appendChild(a);
+    a.click();
+    document.body.removeChild(a);
+    URL.revokeObjectURL(url);
+  }
+
+  /* ================= AGENTE, CICLO, ABAS E MODAIS ================= */
+  function abrirModalAgente() {
+    document.getElementById('input-agente-nome').value = estado.agente;
+    abrirModal('modal-agente');
+  }
+
+  function salvarAgente(event) {
+    event.preventDefault();
+    const nome = document.getElementById('input-agente-nome').value.trim();
+    if (!nome) return;
+    estado.agente = nome;
+    salvarEstado();
+    renderizarTudo();
+    fecharModal('modal-agente');
+  }
+
+  function abrirModalCiclo() {
+    document.getElementById('input-ciclo-num').value = estado.ciclo;
+    document.getElementById('input-semana-num').value = estado.semana;
+    document.getElementById('input-ano-num').value = estado.ano;
+    abrirModal('modal-ciclo');
+  }
+
+  function salvarCiclo(event) {
+    event.preventDefault();
+    estado.ciclo = document.getElementById('input-ciclo-num').value;
+    estado.semana = document.getElementById('input-semana-num').value;
+    estado.ano = document.getElementById('input-ano-num').value;
+    salvarEstado();
+    renderizarTudo();
+    fecharModal('modal-ciclo');
+  }
+
+  function trocarAba(nomeAba) {
+    document.querySelectorAll('.tab-pane').forEach(function(el) { el.classList.remove('active'); });
+    document.querySelectorAll('.nav-btn').forEach(function(el) { el.classList.remove('active'); });
+    document.getElementById('tab-' + nomeAba).classList.add('active');
+    document.getElementById('nav-' + nomeAba).classList.add('active');
+  }
+
+  function abrirModal(id) {
+    document.getElementById(id).classList.add('open');
+  }
+
+  function fecharModal(id) {
+    document.getElementById(id).classList.remove('open');
+  }
+
+  function atualizarStatusRede() {
+    const el = document.getElementById('status-rede');
+    if (navigator.onLine) {
+      el.textContent = '● Online';
+      el.classList.remove('offline');
+    } else {
+      el.textContent = '● Offline';
+      el.classList.add('offline');
+    }
+  }
+
+  window.addEventListener('online', atualizarStatusRede);
+  window.addEventListener('offline', atualizarStatusRede);
+
+  document.addEventListener('DOMContentLoaded', function() {
+    carregarEstado();
+    atualizarStatusRede();
+    renderizarTudo();
+  });
+</script>
+</body>
+</html>
